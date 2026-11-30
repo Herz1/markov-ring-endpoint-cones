@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,graphicx,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{enumitem}
+\graphicspath{{figures/}}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\pi}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\Wc}{\mathcal W}
+\newcommand{\Sig}{\Sigma_n(F)}
+\title{Exact endpoint cones for Markov rings\\at fixed thermodynamic affinity}
+\author{Herz1\thanks{Repository maintainer: \url{https://github.com/Herz1}.
+This is an AI-assisted research preprint; the assistance and review status are disclosed in Section~\ref{sec:status}. No institutional affiliation is asserted.}}
+\date{1 December 2026\\\small Version 0.1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider continuous-time Markov chains on a bidirectional \(n\)-cycle with fixed finite positive cycle affinity \(F\), uniformized at their maximum escape rate. We determine the closed tangent cones of the attainable normalized spectrum at both real endpoints, \(-1\) and \(1\). Write \(C_s(\Phi)=\tanh(\Phi/(2s))\cot(\pi/s)\). At the left endpoint the sharp slope is \(C_{n-1}(2F)\) for odd \(n\ge5\), and \(C_{n/2}(F)\) for even \(n\ge6\); at the right endpoint it is \(C_{n-1}(F)\) for \(n\ge4\). The remaining small dimensions admit only real approaches. The odd case determines the exact local slope left open in a recent public research manuscript. The proof uses a quantitative comparison between small eigenvalues and the stationary weighted numerical range of a trace generator. Its constants remain controlled when stationary probabilities vanish and transition rates disappear at unrelated scales. A double cover and a Perron--Doob transform reduce the left endpoint to this comparison. Explicit families keep the affinity exactly fixed and attain every cone direction. Exact algebraic audits and high-precision computations accompany the analytic proof.
+\end{abstract}
+\noindent\textbf{Keywords:} Markov generator; cycle affinity; spectral localization; trace process; singular perturbation; stochastic thermodynamics.
+
+\section{Introduction and main result}
+The spectrum of a finite Markov generator records decay rates and oscillation frequencies. Thermodynamic constraints on these quantities connect nonequilibrium driving to the coherence of stochastic oscillations \cite{barato2017,ohga2023}. Global spectral localization has been studied through affinity ellipses, geometric constraints, winding numbers, and kinetic heterogeneity \cite{uhl2019,xu2025,kolchinsky2026,xumeng2026}. Such global bounds need not determine the sharp local geometry at an endpoint.
+
+The immediate open question addressed here is precise. Section 7.2 of the research release \cite{parity2026} defines a local slope \(S_n(F)\) at the left endpoint for odd rings, proves a lower bound from weakly coupled dimers, and asks whether that bound is optimal. That source is an unrefereed AI-assisted manuscript. We prove optimality, obtain the corresponding even-dimensional formula, and determine the right endpoint as well. The previously known odd-ring dimer mechanism is explicitly credited; the new issue is the upper bound for \emph{all} degenerating rate sequences.
+
+Ordinary first-order perturbation theory does not settle that issue. A rate matrix can contain several vanishing scales, and the eigenvalue of interest can be much smaller than the error in a single-scale approximation. Stationary probabilities of the reduced chain can also tend to zero. Section~\ref{sec:trace} supplies a comparison estimate that addresses both problems. Schur elimination and stochastic complementation themselves are classical \cite{meyer1989}; the proof below makes the error control explicit rather than treating the entire reduction method as new.
+
+\subsection{Normalization and the spectral set}
+Use the row-generator convention
+\begin{equation}\label{eq:Q}
+ Q_{i,i+1}=k_i^+>0,\qquad Q_{i,i-1}=k_i^->0,\qquad
+ Q_{ii}=-(k_i^++k_i^-),
+\end{equation}
+with indices modulo \(n\ge3\) and no other transitions. After reversing the orientation if necessary, fix
+\begin{equation}\label{eq:normalization}
+ r=\max_i(k_i^++k_i^-),\qquad
+ F=\log\prod_{i=1}^n\frac{k_i^+}{k_i^-}>0,\qquad
+ P=I+Q/r .
+\end{equation}
+Thus \(P\) is stochastic, its two neighboring entries \(p_i,q_i\) are positive, and its diagonal \(d_i\) satisfies
+\begin{equation}\label{eq:domain}
+ d_i=1-p_i-q_i\ge0,\qquad \min_i d_i=0,\qquad
+ \prod_i p_i/q_i=e^F .
+\end{equation}
+Let \(\Sig\) be the union of \(\spec(P)\) over this class. In particular, \(\Sig\) is contained in the closed unit disk.
+
+We orient both endpoint cones into the disk. A vector \(v\in\mathbb C\) belongs to \(\mathcal T_-(n,F)\) if there are \(\nu_j\in\Sig\), \(\nu_j\to-1\), and positive \(t_j\to0\) such that
+\[
+ (1+\nu_j)/t_j\longrightarrow v.
+\]
+Define \(\mathcal T_+(n,F)\) in the same way with \(\nu_j\to1\) and \((1-\nu_j)/t_j\to v\). These are closed contingent tangent cones; zero is included. Write
+\[
+ \Wc(c)=\{x+\mathrm i y:x\ge0,\ |y|\le cx\},\qquad
+ C_s(\Phi)=\tanh\frac{\Phi}{2s}\cot\frac{\pi}{s}\quad(s\ge3).
+\]
+
+\begin{theorem}[Exact endpoint cones]\label{thm:main}
+For every fixed finite \(F>0\) and every \(n\ge3\),
+\[
+ \mathcal T_-(n,F)=\Wc(L_n(F)),\qquad
+ \mathcal T_+(n,F)=\Wc(R_n(F)),
+\]
+where
+\begin{align}
+ L_n(F)&=
+ \begin{cases}
+ 0,&n=3,4,\\
+ \displaystyle \tanh\frac{F}{n-1}\cot\frac{\pi}{n-1},
+       &n\ge5\text{ odd},\\[2pt]
+ \displaystyle \tanh\frac{F}{n}\cot\frac{2\pi}{n},
+       &n\ge6\text{ even},
+ \end{cases} \label{eq:L}\\
+ R_n(F)&=
+ \begin{cases}
+ 0,&n=3,\\
+ \displaystyle \tanh\frac{F}{2(n-1)}\cot\frac{\pi}{n-1},
+       &n\ge4.
+ \end{cases} \label{eq:R}
+\end{align}
+For \(n=3,4\), a neighborhood of \(-1\) contains no nonreal points of \(\Sig\). For \(n=3\), the same assertion holds at \(1\).
+\end{theorem}
+
+For the dimensions with positive constants, the largest limiting ratios
+\[
+ \frac{|\Ima\nu|}{1+\Rea\nu}\quad(\nu\to-1),
+ \qquad
+ \frac{|\Ima\nu|}{1-\Rea\nu}\quad(\nu\to1)
+\]
+over nonreal spectral points are respectively \(L_n(F)\) and \(R_n(F)\). The zero entries in \eqref{eq:L}--\eqref{eq:R} describe real tangent cones; they do not assign a value to a limsup over an empty family of nonreal approaches.
+
+\begin{corollary}[The public odd-ring local-slope question]\label{cor:S}
+For \(n=2m+1\ge5\), let
+\[
+ \beta_n(F)=\tanh\frac{F}{2n},\qquad
+ z=\Rea\nu+\mathrm i\,\frac{\Ima\nu}{\beta_n(F)}.
+\]
+The quantity \(S_n(F)\) defined in \cite[Section 7.2]{parity2026} is
+\begin{equation}\label{eq:S}
+ S_{2m+1}(F)=
+ \frac{\tanh(F/(2m))}{\tanh(F/(2(2m+1)))}
+ \cot\frac{\pi}{2m}.
+\end{equation}
+\end{corollary}
+This matches the earlier dimer lower bound. For example, \(S_5(F)=\tanh(F/4)/\tanh(F/10)\), whose limit as \(F\downarrow0\) is \(5/2\). The affine variable is not defined at \(F=0\); throughout, this is a one-sided limit.
+
+\begin{remark}[The maximum escape rate is essential]\label{rem:normalization}
+The right-endpoint statement concerns \eqref{eq:normalization}, equivalently \(\min_i d_i=0\). It is false for arbitrary stochastic matrices with holding probabilities. For \(n\ge4\), if \(P_{\rm unif}\) is the zero-diagonal uniform \(n\)-ring with affinity \(F\), then
+\[
+ P_\varepsilon=(1-\varepsilon)I+\varepsilon P_{\rm unif}
+\]
+has the same affinity and nonreal eigenvalues approaching \(1\) with slope \(C_n(F)>C_{n-1}(F)\). Uniformizing its generator at its actual maximum escape rate returns \(P_{\rm unif}\), so this example is excluded by the stated domain.
+\end{remark}
+
+\section{A known thermodynamic numerical-range sector}
+For a positive stationary distribution \(\pi\), put
+\[
+ \ip{u}{v}=\sum_i\pi_i\overline{u_i}v_i,\qquad
+ \|u\|_\pi^2=\ip{u}{u},\qquad
+ \Kc(c)=\{z:\Rea z\le0,\ |\Ima z|\le c(-\Rea z)\}.
+\]
+
+\begin{lemma}[Stationary numerical sector]\label{lem:sector}
+Let \(A\) be the row generator of a positive bidirectional \(s\)-ring, \(s\ge3\), with affinity \(\Phi>0\) and stationary distribution \(\pi\). For every \(u\in\mathbb C^s\),
+\begin{equation}\label{eq:numerical-sector}
+ |\Ima\ip{u}{Au}|\le C_s(\Phi)\,[-\Rea\ip{u}{Au}].
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is a consequence of the arbitrary-observable inequality of Ohga, Ito, and Kolchinsky \cite[Equations (3) and (6)]{ohga2023}, not merely of its eigenvalue corollary. Write \(u=a+\mathrm i b\) with \(a,b\) real and \(E_a=-\ip{a}{Aa}\), \(E_b=-\ip{b}{Ab}\). The energies are nonnegative by the stationary Dirichlet identity \(E_a=\frac12\sum_{i,j}\pi_i A_{ij}(a_i-a_j)^2\ge0\), and similarly for \(E_b\). The cited inequality gives
+\[
+ |\ip{a}{Ab}-\ip{b}{Aa}|\le 2C_s(\Phi)\sqrt{E_aE_b}.
+\]
+The left side is \(|\Ima\ip{u}{Au}|\), while
+\(E_a+E_b=-\Rea\ip{u}{Au}\). Apply \(2\sqrt{E_aE_b}\le E_a+E_b\). Cases with a zero energy follow by continuity.
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:monotone}
+For fixed \(\Phi>0\), \(C_s(\Phi)\) is strictly increasing in the real variable \(s>2\).
+\end{lemma}
+\begin{proof}
+Set \(x=\pi/s\) and \(a=\Phi/(2\pi)\). Then
+\[
+ C_s(\Phi)=a\,\frac{\tanh(ax)}{ax}\,\frac{x}{\tan x}.
+\]
+Both positive factors after \(a\) are strictly decreasing for \(0<x<\pi/2\). Since \(x\) decreases with \(s\), the claim follows.
+\end{proof}
+
+\section{Quantitative trace-sector comparison}\label{sec:trace}
+This section is independent of the ring topology. Let an irreducible finite row generator be partitioned into retained states \(C\) and eliminated states \(D\):
+\begin{equation}\label{eq:blocks}
+ R=\begin{pmatrix}W&U\\V&Z\end{pmatrix},\qquad
+ N=(-Z)^{-1},\qquad A=W+UNV .
+\end{equation}
+Assume both sets are nonempty. The killed block \(Z\) is transient, \(N\) is entrywise nonnegative, and \(A\) is the irreducible trace generator on \(C\). These are the continuous-time stochastic-complement formulas \cite{meyer1989}.
+
+\begin{lemma}[Green-kernel domination]\label{lem:green}
+For all eliminated states \(i,j,\ell\),
+\[
+ N_{i\ell}N_{\ell j}\le N_{\ell\ell}N_{ij}.
+\]
+Consequently, with \(T=\tr N\),
+\begin{equation}\label{eq:green-powers}
+ N^k\le T^{k-1}N\quad(k\ge1)
+\end{equation}
+entrywise. If \(|\lambda|T<1\), then
+\begin{equation}\label{eq:resolvent}
+ \left|(\lambda I-Z)^{-1}-N+\lambda N^2\right|
+ \le\frac{|\lambda|^2T^2}{1-|\lambda|T}\,N
+\end{equation}
+entrywise.
+\end{lemma}
+\begin{proof}
+The matrix \(B=-Z\) is a nonsingular \(M\)-matrix. For indices other than \(\ell\), block inversion gives
+\[
+ (B_{D\setminus\{\ell\},D\setminus\{\ell\}})^{-1}
+ =N_{D\setminus\{\ell\},D\setminus\{\ell\}}
+  -\frac{N_{D\setminus\{\ell\},\ell}N_{\ell,D\setminus\{\ell\}}}
+         {N_{\ell\ell}}\ge0.
+\]
+If an index equals \(\ell\), the desired inequality is an equality. Summing over \(\ell\) proves \(N^2\le TN\); induction proves \eqref{eq:green-powers}. The absolutely convergent Neumann series
+\[
+ (\lambda I-Z)^{-1}=N-\lambda N^2+\lambda^2N^3-\cdots
+\]
+and \eqref{eq:green-powers} yield \eqref{eq:resolvent}. This also establishes invertibility in the stated disk.
+\end{proof}
+
+\begin{lemma}[Weighted off-diagonal bound]\label{lem:weighted}
+Let \(\pi A=0\), \(\pi>0\), and \(\alpha=\max_i(-A_{ii})\). If \(B=A_{\rm off}\), then \(\|B\|_{\ell^2(\pi)\to\ell^2(\pi)}\le\alpha\).
+\end{lemma}
+\begin{proof}
+For each \(i\), Cauchy--Schwarz gives
+\[
+ |(Bu)_i|^2\le\alpha\sum_jB_{ij}|u_j|^2.
+\]
+Stationarity implies \(\sum_i\pi_iB_{ij}=\pi_j(-A_{jj})\le\alpha\pi_j\). Multiply the preceding inequality by \(\pi_i\), sum, and take square roots. Entrywise domination by a nonnegative matrix yields the same norm comparison.
+\end{proof}
+
+\begin{proposition}[A finite comparison bound]\label{prop:finite}
+In \eqref{eq:blocks}, suppose \(\ip{u}{Au}\in\Kc(c)\) for every \(u\), where \(0\le c<\infty\) and \(\pi\) is stationary for \(A\). Define
+\begin{equation}\label{eq:eta}
+ \begin{gathered}
+ J=UNV,\quad M=UN^2V,\quad T=\tr N,\\
+ b=\max_i J_{ii},\qquad \alpha=\max_i(-A_{ii}),\\
+ \eta(\lambda)=T\alpha+
+ \frac{|\lambda|T^2(b+\alpha)}{1-|\lambda|T}.
+ \end{gathered}
+\end{equation}
+For every nonzero eigenvalue \(\lambda\) of \(R\) with \(|\lambda|T<1\), there is \(z\in\Kc(c)\) such that
+\begin{equation}\label{eq:relative}
+ |\lambda-z|\le\eta(\lambda)|\lambda|.
+\end{equation}
+If also \(\eta(\lambda)<1\) and
+\(\arctan c+\arcsin\eta(\lambda)<\pi/2\), then
+\begin{equation}\label{eq:finite-angle}
+ \frac{|\Ima\lambda|}{-\Rea\lambda}
+ \le \tan\bigl(\arctan c+\arcsin\eta(\lambda)\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The retained part \(u\) of an eigenvector is nonzero, because the eliminated resolvent exists. Schur reduction and Lemma~\ref{lem:green} give
+\[
+ \lambda u=Au-\lambda Mu+E(\lambda)u,\qquad
+ |E(\lambda)|\le
+ \frac{|\lambda|^2T^2}{1-|\lambda|T}\,J.
+\]
+Put \(D_{\rm mass}=I+\diag M\ge I\). Since \(W_{\rm off}\ge0\),
+\[
+ J_{\rm off}\le A_{\rm off},\qquad
+ M_{\rm off}\le T A_{\rm off}.
+\]
+Lemma~\ref{lem:weighted} therefore yields
+\[
+ \|M_{\rm off}\|_\pi\le T\alpha,\qquad
+ \|J\|_\pi\le b+\alpha,\qquad
+ \|E(\lambda)\|_\pi\le
+ \frac{|\lambda|^2T^2(b+\alpha)}{1-|\lambda|T}.
+\]
+Taking the \(\pi\)-inner product of
+\(\lambda D_{\rm mass}u=Au-\lambda M_{\rm off}u+E(\lambda)u\), set
+\[
+ z=\frac{\ip{u}{Au}}{\ip{u}{D_{\rm mass}u}}.
+\]
+The denominator is real and at least \(\|u\|_\pi^2\), so \(z\in\Kc(c)\) and the norm estimates give \eqref{eq:relative}. A disk of radius \(\eta|\lambda|\) centered at \(\lambda\), with \(\eta<1\), meets a ray only if its angular distance from that ray is at most \(\arcsin\eta\). Apply this to the cone to obtain \eqref{eq:finite-angle}.
+\end{proof}
+
+\begin{corollary}[Arbitrary-scale transfer]\label{cor:transfer}
+Suppose \(R_j\to R_0\) are irreducible row generators of fixed size. Choose one retained state from each closed communicating class of \(R_0\). If every trace generator \(A_j\) has its stationary weighted numerical range in the same cone \(\Kc(c)\), then every nonzero eigenvalue sequence \(\lambda_j\to0\) satisfies
+\[
+ \operatorname{dist}(\lambda_j,\Kc(c))=o(|\lambda_j|).
+\]
+In particular, for nonreal eigenvalues,
+\[
+ \limsup_j\frac{|\Ima\lambda_j|}{-\Rea\lambda_j}\le c.
+\]
+\end{corollary}
+\begin{proof}
+If no states remain to eliminate, then $A_j=R_j$ and the assertion is immediate. Otherwise, after removing one state from each closed class, every remaining state can reach a retained state under \(R_0\). Thus \(Z_0\) is transient and \(N_j\to(-Z_0)^{-1}\). The trace of \(R_0\) on the representatives is zero, so \(A_j\to0\). Hence \(T_j,b_j\) remain bounded, \(\alpha_j\to0\), and \(\eta_j(\lambda_j)\to0\). Proposition~\ref{prop:finite} proves the distance statement. Any subsequential limit of \(\lambda_j/|\lambda_j|\) lies in the unit-circle portion of \(\Kc(c)\), where its real part is strictly negative. The ratio assertion follows. In particular, no lower bound on \(\min_i\pi_{j,i}\) and no common rate scale have been used.
+\end{proof}
+
+
+\section{Trace topology and the endpoint upper bounds}\label{sec:upper}
+\begin{lemma}[Affinity under trace reduction]\label{lem:affinity}
+The trace of a positive bidirectional ring onto \(s\ge3\) retained vertices, listed in cyclic order, is a positive bidirectional \(s\)-ring with exactly the same cycle affinity.
+\end{lemma}
+\begin{proof}
+Eliminate unretained vertices one at a time. At a vertex \(j\) between \(i\) and \(k\), the new rates across that path are
+\[
+ \widetilde R_{ik}=\frac{R_{ij}R_{jk}}{-R_{jj}},\qquad
+ \widetilde R_{ki}=\frac{R_{kj}R_{ji}}{-R_{jj}} .
+\]
+Their ratio is the product of the two oriented edge ratios. Because elimination stops with at least three vertices, no two-state parallel-path exception occurs. Positivity and the ring support are preserved, and multiplication around the ring preserves the affinity. Successive elimination agrees with the Schur complement in \eqref{eq:blocks}.
+\end{proof}
+
+We also use elementary facts about finite generators. The zero eigenvalue is semisimple, since a nontrivial Jordan block would make the stochastic semigroup unbounded. Its multiplicity is the number of closed communicating classes: the transient block is invertible and each irreducible closed block has a simple zero eigenvalue. Consequently, if a nonreal eigenvalue and its conjugate both tend to zero along \(R_j\to R_0\), the limit has at least three closed classes, counting the zero eigenvalue that is present for every \(R_j\).
+
+\subsection{The left endpoint}
+Consider any sequence \(P_j\) in \eqref{eq:domain} with nonreal eigenvalues \(\nu_j\to-1\). By conjugation write
+\[
+ \delta_j=1+\nu_j=x_j+\mathrm i y_j,\qquad y_j>0.
+\]
+If \(n\) is even, set \(\widehat P_j=P_j\) on \(N_*=n\) vertices. If \(n\) is odd, lift the rates periodically to a \(2n\)-ring, so \(N_*=2n\); the original eigenvalue is present on the half-turn-invariant subspace. In both cases \(N_*\) is even. Let \(S=\diag((-1)^i)\) and
+\[
+ K_j=-I-S\widehat P_j S.
+\]
+Its neighboring entries are positive, its diagonal is \(-1-d_i\), and
+\(K_j\mathbf 1=-2(d_i)_i\le0\). It is an irreducible Metzler matrix with eigenvalue \(-\delta_j\).
+
+Let its Perron root be \(-\kappa_j\). Comparison with \(\mathbf1\) and with \(-\delta_j\) gives
+\begin{equation}\label{eq:kappa}
+ 0\le\kappa_j\le x_j\longrightarrow0.
+\end{equation}
+For a positive right Perron vector \(h_j\), define the Doob generator
+\begin{equation}\label{eq:doob}
+ R_j=\diag(h_j)^{-1}K_j\diag(h_j)+\kappa_j I.
+\end{equation}
+This is an irreducible ring generator with eigenvalue
+\(\lambda_j=\kappa_j-\delta_j\to0\) and escape rates
+\[
+ -R_{j,ii}=1+d_i-\kappa_j\in[1-\kappa_j,2-\kappa_j].
+\]
+Thus the rates are bounded even when ratios of components of \(h_j\) diverge. Pass to a convergent subsequence \(R_j\to R_0\).
+
+Every closed class of \(R_0\) has at least two vertices, since every limiting escape rate is at least one. The preceding zero-multiplicity observation implies that the number \(s\) of closed classes is at least three. In the even case this gives \(s\le n/2\).
+
+In the odd case, the half-turn commutes with \(K_j\). Perron uniqueness implies \(h_{j,i+n}=h_{j,i}\): the proportionality constant is positive and its square is one. Hence \(R_j\) and \(R_0\) have the same symmetry. Since \(s\ge3\), every closed class is a proper connected interval of the \(2n\)-cycle. No such interval is invariant under a half-turn, so the closed classes occur in pairs. Consequently
+\begin{equation}\label{eq:classcounts}
+ \begin{array}{lll}
+ n=2m:&3\le s\le m,&\Phi=F,\\
+ n=2m+1:&4\le s\le2m,\quad s\text{ even},&\Phi=2F.
+ \end{array}
+\end{equation}
+Here \(\Phi\) is the affinity of \(R_j\): diagonal similarity telescopes around a cycle, and the odd lift traverses the original ring twice.
+
+Choose one retained vertex in each limiting closed class. Lemma~\ref{lem:affinity} makes every trace a positive \(s\)-ring of affinity \(\Phi\). Lemma~\ref{lem:sector} and Corollary~\ref{cor:transfer} imply
+\[
+ \limsup_j\frac{|\Ima\lambda_j|}{-\Rea\lambda_j}\le C_s(\Phi).
+\]
+As \(x_j=\kappa_j-\Rea\lambda_j\ge-\Rea\lambda_j\),
+\[
+ \frac{y_j}{x_j}\le\frac{|\Ima\lambda_j|}{-\Rea\lambda_j}.
+\]
+Monotonicity and \eqref{eq:classcounts} give \eqref{eq:L}. The class counts are impossible for \(n=3,4\), so those dimensions admit no nonreal approach. Applying the argument to a subsequence that realizes any putative excess proves the upper bound for all sequences, not just for a chosen regular perturbation.
+
+\subsection{The right endpoint}
+Let nonreal \(\nu_j\to1\) and put \(R_j=P_j-I\). Then \(R_j\) has maximum escape rate one and eigenvalues \(\lambda_j=\nu_j-1\to0\). Pass to \(R_j\to R_0\). Continuity of the maximum escape rate gives
+\[
+ \max_i(-R_{0,ii})=1.
+\]
+Thus \(R_0\) cannot have \(n\) singleton closed classes. Its number of closed classes satisfies
+\(3\le s\le n-1\), where the lower bound again follows from the nonreal conjugate pair and zero. Trace reduction preserves the affinity \(F\). The same sector-transfer argument yields
+\[
+ \limsup_j\frac{|\Ima\nu_j|}{1-\Rea\nu_j}
+ \le C_s(F)\le C_{n-1}(F).
+\]
+For \(n=3\), the class-count inequalities are inconsistent. This proves the right-endpoint upper bound and the small-dimensional exclusion.
+
+\begin{proposition}[Explicit small-dimensional exclusions]\label{prop:small}
+Every nonreal \(\nu\in\Sigma_3(F)\) satisfies
+\(-1/2\le\Rea\nu\le1/2\). Every nonreal \(\nu\in\Sigma_4(F)\) satisfies \(\Rea\nu\ge-1/3\). The latter constant is only an exclusion bound; no optimality is asserted.
+\end{proposition}
+\begin{proof}
+Normalize \(r=1\). In three states, the two nonzero eigenvalues are conjugates, so their real part is
+\(-\frac12\sum_i(-Q_{ii})\). The sum of escape rates lies in \([1,3]\).
+
+For four states use \(K=-I-SPS\) as above. Put \(x=1+\Rea\nu\). Its eigenvalues consist of the pair \(-1-\nu,-1-\overline\nu\), its real Perron root \(\rho\ge-x\), and one other real eigenvalue \(\gamma\). Gershgorin gives \(\gamma\ge-2\), while
+\(\tr K=-4-\sum_i d_i\le-4\). Therefore
+\[
+ -4\ge\tr K=\rho+\gamma-2x\ge-3x-2,
+\]
+and \(x\ge2/3\).
+\end{proof}
+
+\section{Exact-affinity constructions and every tangent direction}\label{sec:sharp}
+\subsection{Left endpoint: periodic and antiperiodic dimers}
+The odd construction below uses the dimer mechanism introduced in \cite[Sections 4--6]{parity2026}. We use a rational logistic parametrization that keeps the affinity exactly fixed for every \(\varepsilon\), and treat the even case in the same notation.
+
+Put \(m=\lfloor n/2\rfloor\), \(a=F/(2m)\), and \(w=e^a\). Order the vertices as \(a_1,b_1,\ldots,a_m,b_m\), with an extra vertex \(c\) at the end when \(n\) is odd. Let \(p,q\) denote clockwise and anticlockwise rates, with zero holding initially. Define
+\begin{align}
+ p_{a_j}&=\frac{1}{1+c_j^a\varepsilon/w},&
+ q_{a_j}&=\frac{c_j^a\varepsilon/w}{1+c_j^a\varepsilon/w},\label{eq:family-a}\\
+ p_{b_j}&=\frac{c_j^b\varepsilon w}{1+c_j^b\varepsilon w},&
+ q_{b_j}&=\frac{1}{1+c_j^b\varepsilon w},\label{eq:family-b}
+\end{align}
+where all \(c_j^a,c_j^b=1\), except that in the odd case \(c_1^a=c_m^b=2\). In that case also put \(p_c=q_c=1/2\).
+All rates are positive and every escape rate is one. Moreover,
+\begin{equation}\label{eq:exact-affinity-left}
+ \prod_i\frac{p_i}{q_i}
+ =\prod_{j=1}^m\left(\frac{w}{c_j^a\varepsilon}
+                         c_j^b\varepsilon w\right)
+ =w^{2m}=e^F.
+\end{equation}
+
+At \(\varepsilon=0\), each pair is a deterministic two-cycle; the extra odd vertex is transient. The eigenvalue \(-1\) is semisimple of multiplicity \(m\). An embedding \(E:\mathbb C^m\to\mathbb C^n\) and a left dual \(L\) are
+\[
+ (Et)(a_j)=t_j,\quad (Et)(b_j)=-t_j,\qquad
+ (Lf)_j=\tfrac12[f(a_j)-f(b_j)].
+\]
+For odd \(n\), set \((Et)(c)=(t_m-t_1)/2\). Then \(LE=I\),
+\(P_0E=-E\), and \(LP_0=-L\). Direct differentiation gives
+\begin{equation}\label{eq:effective-left}
+ B=LP'_0E=\cosh(a)I-\frac{e^aU+e^{-a}U^\top}{2},
+\end{equation}
+where \(U_{j,j+1}=1\) for \(j<m\), and
+\(U_{m,1}=1\) in the even case and \(-1\) in the odd case.
+Thus \(U^m=I\) or \(-I\), respectively. Overlapping terms are added; in particular this formula also covers \(m=1,2\).
+
+For completeness, the interior row of \(B\) is
+\(\cosh(a)t_j-e^a t_{j+1}/2-e^{-a}t_{j-1}/2\).
+At an odd boundary, substituting \((Et)(c)=(t_m-t_1)/2\) changes the closing terms to the opposite sign, exactly as in \eqref{eq:effective-left}. The factors two in \eqref{eq:family-a}--\eqref{eq:family-b} compensate the extra vertex's half splitting.
+
+The eigenvalues of \(B\) are
+\begin{equation}\label{eq:fourier-left}
+ \gamma_\theta=\cosh(a)(1-\cos\theta)
+                 -\mathrm i\sinh(a)\sin\theta,\qquad
+ \theta=
+ \begin{cases}
+ 2\pi k/m,&n\text{ even},\\
+ (2k+1)\pi/m,&n\text{ odd}.
+ \end{cases}
+\end{equation}
+For the smallest nonzero angular magnitude, choose its sign so the imaginary part is positive. A Schur complement at the semisimple \(-1\) eigenspace, followed by root continuity (or the implicit-function theorem for this simple root), yields
+\[
+ \nu_\varepsilon=-1+\varepsilon\gamma_\theta+O(\varepsilon^2).
+\]
+Hence the limiting slope is
+\[
+ \frac{\Ima\gamma_\theta}{\Rea\gamma_\theta}
+ =
+ \begin{cases}
+ \tanh(a)\cot(\pi/m),&n=2m\ge6,\\
+ \tanh(a)\cot(\pi/(2m)),&n=2m+1\ge5,
+ \end{cases}
+\]
+which proves sharpness of both left-endpoint constants.
+
+To obtain all smaller positive slopes, fix \(t\ge0\). At each \(b_j\), multiply both outgoing rates by \(1-t\varepsilon\) and give that row holding probability \(t\varepsilon\). For sufficiently small \(\varepsilon\) the rates remain positive. Every row ratio is unchanged, so \eqref{eq:exact-affinity-left} still holds; the unchanged \(a_j\) rows keep the maximum escape rate equal to one. The extra derivative is \(t(I-P_0)\) on each \(b_j\) row, and its compression is \(tI\). Thus
+\[
+ B_t=B+tI,\qquad
+ \lim_{\varepsilon\downarrow0}
+ \frac{|\Ima\nu_\varepsilon|}{1+\Rea\nu_\varepsilon}
+ =\frac{\Ima\gamma_\theta}{\Rea\gamma_\theta+t}.
+\]
+These values fill \((0,L_n(F)]\). For zero slope, first take \(t_j\to\infty\), then choose an appropriately small \(\varepsilon_j\) for each fixed \(t_j\); a diagonal selection gives convergence to the real direction. No expansion uniform in unbounded \(t\) is assumed. Complex conjugation supplies the lower half-plane, and choosing the positive tangent scale realizes every magnitude along each ray.
+
+The small dimensions also have nonzero real approaches. At \(n=3\), \eqref{eq:fourier-left} has the positive real displacement \(2\cosh(a)\). At \(n=4\), the nonzero periodic displacement is again \(2\cosh(a)\). Thus their tangent cones contain the full positive real ray.
+
+\subsection{Right endpoint: splitting an edge with a fast vertex}
+Let \(s=n-1\ge3\) and let \(G\) be any positive \(s\)-ring generator, with clockwise rates \(a_i\), anticlockwise rates \(b_i\), and affinity \(F\). Insert a new state \(c\) between \(s\) and \(1\). Give \(c\) rates \(1/2\) to both neighbors. On the other vertices use the rates \(\varepsilon a_i,\varepsilon b_i\), except
+\[
+ Q_{1c}=2\varepsilon b_1,\qquad Q_{sc}=2\varepsilon a_s.
+\]
+Every rate is positive. The two extra factors of two cancel in the oriented cycle product, giving affinity exactly \(F\). For sufficiently small \(\varepsilon\), the fast state has escape rate one and every other escape rate is less than one.
+
+Eliminating \(c\) at zero frequency gives, \emph{exactly},
+\begin{equation}\label{eq:right-trace}
+ A_\varepsilon=\varepsilon G.
+\end{equation}
+Indeed, \(Z=-1\), and the return probabilities from \(c\) are \(1/2\) to each endpoint. The same calculation also gives the correct diagonal entries. At \(\varepsilon=0\), zero is semisimple of multiplicity \(s\); the other eigenvalue is \(-1\). The scaled Schur determinant tends to \(\det(\zeta I-G)\). Consequently each root \(\gamma\in\spec(G)\), with multiplicity, is approached by eigenvalues satisfying
+\(\lambda_\varepsilon/\varepsilon\to\gamma\). Simplicity is not required.
+
+Choose the uniform target rates
+\[
+ a_i=a=e^{F/(2s)},\qquad b_i=b=e^{-F/(2s)}.
+\]
+Its first Fourier mode has
+\[
+ \frac{|\Ima\gamma|}{-\Rea\gamma}
+ =\frac{a-b}{a+b}\cot\frac{\pi}{s}
+ =C_s(F).
+\]
+Because the full chain has \(r=1\), this proves sharpness at the right endpoint.
+
+For all intermediate directions, set
+\[
+ G_g=\diag(g,1,\ldots,1)G,\qquad 0<g\le1.
+\]
+Row scaling preserves affinity. At \(g=0\), state one is absorbing. The other eigenvalues are those of the killed birth--death path,
+\[
+ \gamma_j=-(a+b)+2\sqrt{ab}\cos(j\pi/s),\qquad 1\le j<s.
+\]
+They are distinct and strictly negative; zero is also simple. Hence all eigenvalues remain real for sufficiently small positive \(g_0\). On the compact interval \([g_0,1]\), irreducibility keeps every nonzero eigenvalue uniformly away from the imaginary axis. Root-multiset continuity makes
+\[
+ M(g)=\max_{\gamma\in\spec(G_g)\setminus\{0\}}
+       \frac{|\Ima\gamma|}{-\Rea\gamma}
+\]
+continuous. Its endpoint values are \(0\) and \(C_s(F)\). The intermediate value theorem, followed by the fast-state embedding, supplies every slope in between. Conjugation and positive rescaling give the complete right cone.
+
+For \(n=3\), use two slow states \(1,2\), a fast state \(c\), and \(w=e^{F/4}\). Explicitly, set
+\[
+ Q_{12}=\varepsilon w,\quad Q_{1c}=2\varepsilon/w,\quad
+ Q_{21}=\varepsilon/w,\quad Q_{2c}=2\varepsilon w,\quad
+ Q_{c1}=Q_{c2}=1/2.
+\]
+For small \(\varepsilon\), the maximum escape rate is one and the clockwise product ratio is \(w^4=e^F\). The trace on \(\{1,2\}\) has both off-diagonal entries equal to \(\varepsilon(w+w^{-1})\). Its nonzero eigenvalue is \(-2\varepsilon(w+w^{-1})\), giving a real eigenvalue of the full generator with the same first-order term. This supplies real approaches to \(1\) without assigning a cycle affinity to the two-state trace.
+
+The upper bounds of Section~\ref{sec:upper}, the constructions above, and the elementary real-direction arguments complete the proof of Theorem~\ref{thm:main}.
+
+\section{Necessary structure of extremizing sequences}\label{sec:structure}
+The proof gives a limited but useful structural consequence. It does not classify every extremizing rate profile.
+
+\begin{corollary}[Maximal class count]\label{cor:rigidity}
+Consider a sequence attaining a positive sharp slope in Theorem~\ref{thm:main}. Every convergent subsequence of the transformed generators used in Section~\ref{sec:upper} has the maximal permitted number of closed classes: \(m\) for the left endpoint of a \(2m\)-ring, \(2m\) for the left endpoint of a \((2m+1)\)-ring after the double cover, and \(n-1\) for the right endpoint. At the left endpoint, also \(\kappa_j/(1+\Rea\nu_j)\to0\).
+\end{corollary}
+\begin{proof}
+If there were fewer closed classes, Lemma~\ref{lem:monotone} would give a smaller upper bound. At the left endpoint,
+\[
+ y_j\le\bigl(L_n(F)+o(1)\bigr)(x_j-\kappa_j).
+\]
+Since \(y_j/x_j\to L_n(F)>0\), \eqref{eq:kappa} implies \(\kappa_j/x_j\to0\).
+\end{proof}
+For an even left endpoint, all limiting Doob classes are two-state classes. In the odd double cover, there are either \(2m\) such classes and two transient vertices, or a half-turn pair of three-state classes and \(2m-2\) two-state classes. These statements describe the transformed limit; they do not assume that the Perron similarity has a nonsingular limit.
+
+There is also a parity reversal in the endpoint slopes. For odd \(n\ge5\),
+\[
+ L_n(F)=C_{n-1}(2F)>C_{n-1}(F)=R_n(F);
+\]
+the ratio tends to two as \(F\downarrow0\). For even \(n\ge6\),
+\(L_n(F)=C_{n/2}(F)<C_{n-1}(F)=R_n(F)\).
+At the left endpoint the original generator eigenvalue is near \(-2r\), so its usual oscillation-to-decay ratio satisfies
+\[
+ \frac{|\Ima\lambda(Q)|}{-\Rea\lambda(Q)}\longrightarrow0.
+\]
+A steep local endpoint cone must not be described as high clock coherence.
+
+\section{Reproducible checks and numerical illustrations}\label{sec:checks}
+The universal results above are analytic. Computation checks the constructions, conventions, and error estimates on finite instances. The repository separates exact checks from floating-point illustrations.
+
+\texttt{src/check\_exact.py} verifies 56 left-endpoint cases, 48 right-endpoint cases, and 30 trace reductions using exact rational arithmetic and symbolic derivatives. It checks the eigenspace embeddings, compression matrices, fixed-affinity identities, trace topology, Green-kernel inequalities, and the mass-matrix domination used in Proposition~\ref{prop:finite}. Four altered-identity controls detect a wrong periodicity sign, a changed affinity, an omitted holding shift, and a missing maximum-escape normalization. Acceptance decisions remain active under \texttt{python -O}.
+
+\texttt{src/run\_numerics.py} generates 660 double-precision illustrations, 60 computations at 90 decimal-digit working precision, and nine multiscale stress cases. The high-precision computations use \(\varepsilon=10^{-4},10^{-8},10^{-12}\), check eigenpair residuals, and compare both endpoints with the predicted first-order coefficients. Finite-\(\varepsilon\) slopes are not claimed to satisfy the limiting slope bound exactly.
+
+The stress family has twelve states arranged into six strong dimers. The six-state trace has a second three-pair hierarchy. For a parameter \(p\in\{1,3,5\}\), alternate inter-dimer edge rates are
+\[
+ (\varepsilon,\varepsilon^{1+p})
+ \quad\hbox{and}\quad
+ (2\varepsilon^{3+p},\varepsilon^3/2).
+\]
+Its affinity is exactly \(6\log2\). Here small complex eigenvalues can lie far below the square of the first trace's exit scale, while the least stationary weight tends to zero. The computed comparison error is checked against \eqref{eq:eta}; this directly targets the failure mode of a nonuniform single-scale perturbation argument.
+\input{generated_summary.tex}
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=.96\textwidth]{endpoint_slopes.pdf}
+ \caption{Exact inward endpoint slopes as functions of the fixed affinity. Solid curves show the left endpoint and dashed curves the right endpoint. The ordering reverses with the parity of the ring size. The formulas describe tangent cones, not a finite-distance spectral enclosure.}
+ \label{fig:slopes}
+\end{figure}
+\begin{figure}[tb]
+ \centering\includegraphics[width=.96\textwidth]{convergence.pdf}
+ \caption{High-precision convergence of the explicit fixed-affinity families. The plotted relative errors compare computed slopes with the analytic endpoint constants. These computations illustrate sharpness; the proof is the exact compression calculation.}
+ \label{fig:convergence}
+\end{figure}
+\begin{figure}[tb]
+ \centering\includegraphics[width=.96\textwidth]{multiscale.pdf}
+ \caption{The twelve-state stress family. Left: the selected small complex eigenvalue lies far below the square of the first trace's exit scale. Right: the actual relative trace-comparison error stays below the explicit bound \(\eta\), even as stationary probabilities degenerate.}
+ \label{fig:multiscale}
+\end{figure}
+
+\section{Scope, provenance, and research status}\label{sec:status}
+The result determines local tangent cones at fixed finite \(F>0\). It does not determine the entire attainable spectral region, the optimal finite-distance violation of another proposed enclosure, or the second-order curvature of the boundary. The constructions approach reducible limits; no uniform positive lower bound on all rates is imposed.
+
+The odd lower mechanism and the explicitly posed question come from \cite{parity2026}. The thermodynamic numerical-range input is the published theorem \cite{ohga2023}. The new claims of this manuscript are the matching upper bounds for unrestricted rate degenerations, the all-parity and right-endpoint conclusions, the full-direction attainability, and the stated quantitative trace comparison. The proof does not require the 2026 winding theorem as an input. The bibliography and \texttt{docs/novelty.md} record a bounded literature check rather than a claim of exhaustive priority.
+
+This preprint was developed with ChatGPT assistance in literature research, proof development, code generation, and internal mathematical criticism. Parallel AI assistants examined the main arguments in addition to the primary assistant, including a fresh manuscript-level adversarial review. These checks are not external human peer review. The manuscript has not been formalized in a proof assistant. Authorship here uses the repository maintainer's public handle; no university, qualification, or expert endorsement is implied.
+
+\paragraph{Data and code availability.}
+The complete source, exact audits, numerical data, figure scripts, and build instructions are available at
+\url{https://github.com/Herz1/markov-ring-endpoint-cones}.
+The code is licensed under MIT; the manuscript and original figures are licensed under CC BY 4.0. Third-party source PDFs used during research are not redistributed.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

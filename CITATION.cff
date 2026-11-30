@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this research preprint and retain its unreviewed status."
+title: "Exact endpoint cones for Markov rings at fixed thermodynamic affinity"
+type: software
+authors:
+  - family-names: "Herz1"
+version: 0.1.0
+date-released: 2026-12-01
+url: "https://github.com/Herz1/markov-ring-endpoint-cones"
+repository-code: "https://github.com/Herz1/markov-ring-endpoint-cones"
+preferred-citation:
+  type: report
+  authors:
+    - family-names: "Herz1"
+  title: "Exact endpoint cones for Markov rings at fixed thermodynamic affinity"
+  year: 2026
+  date-published: 2026-12-01
+  version: 0.1.0
+  url: "https://github.com/Herz1/markov-ring-endpoint-cones/releases/tag/v0.1.0"
+  notes: "AI-assisted research preprint. Not externally peer reviewed or formalized."

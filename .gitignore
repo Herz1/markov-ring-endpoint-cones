@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+sources/
+tools/
+tmp/
+output/rendered/
+output/pdf/*.aux
+output/pdf/*.bbl
+output/pdf/*.blg
+output/pdf/*.log
+output/pdf/*.out
+output/pdf/*.synctex*
+output/pdf/main.pdf
+.DS_Store

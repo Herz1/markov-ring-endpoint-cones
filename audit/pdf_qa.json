@@ -1,0 +1,101 @@
+{
+  "pdf": "output/pdf/markov-ring-endpoint-cones.pdf",
+  "sha256": "71384ac1a8619bfa5e536d03aca97f3a35c9bc7f2e3c61f3173559902ee8302a",
+  "pages": [
+    {
+      "page": 1,
+      "characters": 3108,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 2,
+      "characters": 1670,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 3,
+      "characters": 2160,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 4,
+      "characters": 1709,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 5,
+      "characters": 1931,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 6,
+      "characters": 2471,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 7,
+      "characters": 2403,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 8,
+      "characters": 2274,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 9,
+      "characters": 2529,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 10,
+      "characters": 2716,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 11,
+      "characters": 3299,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 12,
+      "characters": 1929,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    },
+    {
+      "page": 13,
+      "characters": 2423,
+      "replacement_characters": 0,
+      "out_of_page_blocks": [],
+      "unresolved_references": 0
+    }
+  ],
+  "page_count": 13,
+  "total_out_of_page_blocks": 0,
+  "total_replacement_characters": 0,
+  "total_unresolved_references": 0
+}

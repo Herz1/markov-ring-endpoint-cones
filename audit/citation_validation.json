@@ -1,0 +1,7 @@
+{
+  "status": "valid",
+  "schema_url": "https://raw.githubusercontent.com/citation-file-format/citation-file-format/main/schema.json",
+  "schema_sha256": "17bc7993c67b95eec988dadca78b65cb29cd489d1fceba71040a141dfb9791df",
+  "cff_sha256": "2cb6a581800a06a2d9dc23ef7fbd683dcc6ec851b700c2a8eea68ed613b1dc0f",
+  "hash_convention": "repository bytes with LF line endings"
+}

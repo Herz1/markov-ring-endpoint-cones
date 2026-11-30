@@ -1,0 +1,26 @@
+[
+  {
+    "bytes": 3400771,
+    "name": "Ohga-Ito-Kolchinsky 2023, arXiv v4",
+    "redistributed": false,
+    "role": "published all-observable sector input",
+    "sha256": "ef9a9b25dabd7fee0faf4ca6a0e9c7138c5d33f2bfec4b92b5232f320a0d04ea",
+    "url": "https://arxiv.org/pdf/2303.13116v4"
+  },
+  {
+    "bytes": 2725504,
+    "name": "Xu-Meng 2026, arXiv v2 main text",
+    "redistributed": false,
+    "role": "nearby kinetic spectral bounds; six main-text pages inspected",
+    "sha256": "0975440901114ca62722eb28157ba73a749c1275fe68b0a650def02c541788fb",
+    "url": "https://arxiv.org/pdf/2608.22934v2"
+  },
+  {
+    "bytes": 52516,
+    "name": "Prior public odd-ring slope question",
+    "redistributed": false,
+    "role": "Section 7.2 open quantity and prior dimer lower bound",
+    "sha256": "b829b8522b61ce3da6a2b46e4800dd4ac4df0d43ac8d3518f9f27e30d3d0da66",
+    "url": "https://raw.githubusercontent.com/ipitchford/markov-ring-karpelevich-parity/41525a2c9f6a17ebd8029424467e9c46fdf6693c/manuscript.md"
+  }
+]
